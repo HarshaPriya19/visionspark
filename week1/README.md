@@ -57,10 +57,3 @@ PASS boundary: an amount of zero is kept
 Normal case: the cleaned table has no blank category, no non-numeric amount, and no repeated rows, and the category totals add up to the cleaned amounts.
 
 Boundary cases: the raw file actually contains the bad rows the cleaner is meant to drop; a one-row table still gets a total; a zero amount is treated as a real value and kept.
-
-## Limitations
-
-- The dataset is fictional and too small to generalise.
-- Missing category or amount is dropped, not filled in.
-- Only exact duplicate rows are removed. Near-duplicates stay.
-- Dates are kept but not analysed.
