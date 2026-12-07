@@ -1,6 +1,6 @@
-# Week 1 — Expense Data Cleaning
+# Expense Data Cleaning & Exploratory Analysis
 
-Fictional daily expenses are cleaned with pandas, checked with NumPy, and summarised in a labelled bar chart.
+Load the fictional expense records, drop duplicate rows and rows with a missing category or amount, then chart the category totals.
 
 ## Run
 
