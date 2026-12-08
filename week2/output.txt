@@ -1,0 +1,93 @@
+Walkthrough (supplied inputs)
+Variance convention: population divides by n, sample divides by n-1.
+Study hours
+  values: [1, 1.5, 2, 2.5, 3, 3.5, 4, 5]
+  n = 8
+  sum = 22.5000
+  mean = sum / n = 2.8125
+  ordered: [1, 1.5, 2, 2.5, 3, 3.5, 4, 5]
+  median = 2.7500
+  sum of squared deviations = 12.4688
+  population variance (divide by n) = 1.5586
+  sample variance (divide by n-1) = 1.7812
+  population standard deviation = 1.2484
+  sample standard deviation = 1.3346
+Quiz marks
+  values: [42, 48, 55, 62, 68, 74, 81, 88]
+  n = 8
+  sum = 518.0000
+  mean = sum / n = 64.7500
+  ordered: [42, 48, 55, 62, 68, 74, 81, 88]
+  median = 65.0000
+  sum of squared deviations = 1801.5000
+  population variance (divide by n) = 225.1875
+  sample variance (divide by n-1) = 257.3571
+  population standard deviation = 15.0062
+  sample standard deviation = 16.0424
+Paired study hours and quiz marks
+  products: 42.0, 72.0, 110.0, 155.0, 204.0, 259.0, 324.0, 440.0
+  dot product = sum(hours * marks) = 1606.0000
+  sample covariance (divide by n-1) = 21.3036
+  sample standard deviations: hours 1.3346, marks 16.0424
+  correlation = covariance / (s_hours * s_marks) = 0.994997
+  correlation here is linear association in this sample, not a causal effect
+Gradient descent on supplied inputs
+  model: predicted marks = weight * hours + bias
+  loss: mean squared error, start weight = 0, bias = 0
+  gradients use the 2/n factor from mean squared error
+  learning rate 0.01: loss 4417.7500 -> 59.4240 after 100 iterations (weight 17.5818, bias 12.4877)
+  learning rate 0.1: loss 4417.7500 -> 966390708.9496 after 100 iterations (weight -9252.8001, bias -2766.6902)
+
+Independent task (last study hour changed from 5 to 25)
+Study hours with outlier
+  values: [1, 1.5, 2, 2.5, 3, 3.5, 4, 25]
+  n = 8
+  sum = 42.5000
+  mean = sum / n = 5.3125
+  ordered: [1, 1.5, 2, 2.5, 3, 3.5, 4, 25]
+  median = 2.7500
+  sum of squared deviations = 449.9688
+  population variance (divide by n) = 56.2461
+  sample variance (divide by n-1) = 64.2812
+  population standard deviation = 7.4997
+  sample standard deviation = 8.0176
+Comparison of the study-hour summaries
+  mean   supplied 2.8125   outlier 5.3125
+  median supplied 2.7500   outlier 2.7500
+  population variance supplied 1.5586   outlier 56.2461
+  sample variance supplied 1.7812   outlier 64.2812
+Paired outlier hours and the same quiz marks
+  products: 42.0, 72.0, 110.0, 155.0, 204.0, 259.0, 324.0, 2200.0
+  dot product = sum(hours * marks) = 3366.0000
+  sample covariance (divide by n-1) = 87.7321
+  sample standard deviations: hours 8.0176, marks 16.0424
+  correlation = covariance / (s_hours * s_marks) = 0.682101
+  correlation here is linear association in this sample, not a causal effect
+Gradient descent on the outlier hours
+  model: predicted marks = weight * hours + bias
+  loss: mean squared error, start weight = 0, bias = 0
+  gradients use the 2/n factor from mean squared error
+  learning rate 0.01: loss 4417.7500 -> 271.1036 after 100 iterations (weight 2.3184, bias 42.4565)
+  learning rate 0.1: stopped at iteration 4 when loss reached 8.9293e+12
+  the step size is too large for these unscaled inputs
+Constant vector
+Constant study hours
+  values: [5, 5, 5, 5, 5, 5, 5, 5]
+  n = 8
+  sum = 40.0000
+  mean = sum / n = 5.0000
+  ordered: [5, 5, 5, 5, 5, 5, 5, 5]
+  median = 5.0000
+  sum of squared deviations = 0.0000
+  population variance (divide by n) = 0.0000
+  sample variance (divide by n-1) = 0.0000
+  population standard deviation = 0.0000
+  sample standard deviation = 0.0000
+Paired constant hours and quiz marks
+  products: 210.0, 240.0, 275.0, 310.0, 340.0, 370.0, 405.0, 440.0
+  dot product = sum(hours * marks) = 2590.0000
+  sample covariance (divide by n-1) = 0.0000
+  correlation is undefined because a sample standard deviation is 0
+  no division was performed
+
+Wrote loss_curve.png
