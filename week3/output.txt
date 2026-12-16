@@ -1,0 +1,68 @@
+Walkthrough (supplied 12-row table)
+  features: study hours, practice score
+  target: pass (1) or fail (0)
+Two classifiers
+  rows = 12
+  train 6, validation 3, held-out 3
+  logistic regression: validation accuracy 1.0000
+  knn (k=3): validation accuracy 1.0000
+  tie on validation accuracy: logistic regression, knn (k=3)
+  selected by validation accuracy: logistic regression (1.0000)
+  held-out accuracy after refit on the development rows: 1.0000
+  held-out examples (true category -> predicted category):
+    1 -> 1
+    0 -> 0
+    0 -> 0
+
+Independent classification (built-in wine data)
+  source: sklearn.datasets.load_wine
+  features: alcohol, malic_acid, ash, alcalinity_of_ash, magnesium, total_phenols, flavanoids, nonflavanoid_phenols, proanthocyanins, color_intensity, hue, od280/od315_of_diluted_wines, proline
+  target: cultivar category (class_0, class_1, class_2)
+  configuration change: three pipelines with scaling, instead of the two walkthrough models
+Scaled classifiers
+  rows = 178
+  train 99, validation 34, held-out 45
+  logistic regression: validation accuracy 0.9706
+  knn (k=5): validation accuracy 1.0000
+  svm: validation accuracy 1.0000
+  tie on validation accuracy: knn (k=5), svm
+  selected by validation accuracy: knn (k=5) (1.0000)
+  held-out accuracy after refit on the development rows: 0.9333
+  held-out examples (true category -> predicted category):
+    2 -> 2
+    0 -> 0
+    1 -> 1
+    0 -> 0
+    2 -> 2
+    2 -> 2
+    2 -> 2
+    2 -> 2
+
+Independent regression (synthetic line y = 2x + 1)
+  source: 16 rows written in this file
+  feature: x
+  target: y, a numeric value
+Regressors on one development split
+  rows = 16
+  unique x values = 11 of 16
+  train 9, validation 3, held-out 4
+  dummy mean: validation mean squared error 106.2222
+  linear regression: validation mean squared error 0.0000
+  polynomial degree 2: validation mean squared error 0.0000
+  tie on validation error: linear regression, polynomial degree 2
+  selected by validation error: linear regression (0.0000)
+  held-out mean squared error (not used for selection): 0.0000
+  held-out examples (true number -> predicted number):
+    -3.0 -> -3.0000
+    7.0 -> 7.0000
+    3.0 -> 3.0000
+    5.0 -> 5.0000
+  prediction at x = 0: 1.0000
+  prediction at x = -3: -5.0000
+
+Boundary checks
+  empty input raised ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by LinearRegression.
+  single row fit on x = 4, y = 9
+  predict 4 -> 9.0000
+  predict 0 -> 9.0000
+  one row cannot identify a slope, so the fitted line stays flat
