@@ -1,0 +1,73 @@
+Walkthrough (supplied 12-row table)
+  features: study hours, practice score
+  target: pass (1) or fail (0)
+  train 9, test 3, tree max_depth = 2
+  test accuracy: 1.0000
+  confusion matrix (rows = true, columns = predicted)
+          fail  pass
+  fail       2     0
+  pass       0     1
+
+Independent task (built-in wine data)
+  source: sklearn.datasets.load_wine
+  rows 178, features 13, classes class_0, class_1, class_2
+  split: stratified 75% development / 25% held-out test, random_state 0
+  development 133, test 45
+  tuning: 5-fold stratified cross-validation on the development rows only
+  pipeline: DecisionTreeClassifier (random_state 0), no scaling needed for trees
+
+Shallow versus unrestricted tree
+  shallow (max_depth 1): training accuracy 0.6842, development-fold accuracy 0.6547
+  unrestricted (max_depth None): training accuracy 1.0000, development-fold accuracy 0.9402
+
+Depth comparison on development folds (macro F1)
+  max_depth 1: mean 0.5180, std 0.0528
+  max_depth 3: mean 0.9137, std 0.0375
+  max_depth 5: mean 0.9408, std 0.0294
+
+Depth and leaf-size grid on development folds (macro F1)
+  max_depth    1, min_samples_leaf 1: 0.5180
+  max_depth    1, min_samples_leaf 5: 0.5180
+  max_depth    3, min_samples_leaf 1: 0.9137
+  max_depth    3, min_samples_leaf 5: 0.8962
+  max_depth    5, min_samples_leaf 1: 0.9408
+  max_depth    5, min_samples_leaf 5: 0.8962
+  max_depth None, min_samples_leaf 1: 0.9408
+  max_depth None, min_samples_leaf 5: 0.8962
+  selected: max_depth 5, min_samples_leaf 1 (development macro F1 0.9408)
+
+Held-out test (used once, after selection)
+  accuracy 0.8889
+  macro F1 0.8929
+  confusion matrix (rows = true, columns = predicted)
+             class_0  class_1  class_2
+  class_0         12        3        0
+  class_1          1       17        0
+  class_2          1        0       11
+  per-class scores
+                  precision    recall  f1-score   support
+
+         class_0     0.8571    0.8000    0.8276        15
+         class_1     0.8500    0.9444    0.8947        18
+         class_2     1.0000    0.9167    0.9565        12
+
+        accuracy                         0.8889        45
+       macro avg     0.9024    0.8870    0.8929        45
+    weighted avg     0.8924    0.8889    0.8888        45
+  largest error: 3 class_0 wine(s) predicted as class_1
+    flavanoids: this wine 2.61, class_0 mean 3.02, class_1 mean 2.08
+    color_intensity: this wine 3.52, class_0 mean 5.57, class_1 mean 3.09
+    proline: this wine 845.00, class_0 mean 1146.52, class_1 mean 518.04
+
+Regression metrics on a small numeric example
+  true:      3, -0.5, 2, 7, 0, -2
+  predicted: 2.5, 0, 2, 8, 0.5, -1
+  MAE  0.5833
+  MSE  0.4583
+  RMSE 0.6770
+  R2   0.9463
+Boundary checks
+  empty input raised ValueError: Found array with 0 sample(s) (shape=(0,)) while a minimum of 1 is required.
+  perfect prediction with zeros and negatives: MSE 0.0000
+  single item: MAE 3.0000
+  duplicate values: MAE 0.3333
