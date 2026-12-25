@@ -68,16 +68,6 @@ Accuracy 0.8889, macro F1 0.8929 on 45 wines.
 | class_1 | 0.8500 | 0.9444 | 0.8947 |
 | class_2 | 1.0000 | 0.9167 | 0.9565 |
 
-## Mistake
-
-The largest error is 3 `class_0` wines predicted as `class_1`. For the first of them, flavanoids are 2.61 (class_0 mean 3.02, class_1 mean 2.08), color intensity is 3.52 (class_0 mean 5.57, class_1 mean 3.09), and proline is 845 (class_0 mean 1146.52, class_1 mean 518.04). Its color intensity is close to a typical `class_1` wine, so threshold splits on that feature send it to the wrong side.
-
-Development macro F1 was 0.9408 and test macro F1 was 0.8929. Some drop is expected when a model is scored on rows it never saw.
-
-## Why the test set is not for tuning
-
-The test rows were used once, after the tree was chosen. If depth or leaf size were picked by test score, the test result would be optimistic, because the setting would be fit to those 45 wines. Cross-validation on the development rows does the choosing, and the test set only reports the result.
-
 ## Regression metrics
 
 True values `3, -0.5, 2, 7, 0, -2` against predictions `2.5, 0, 2, 8, 0.5, -1`: MAE 0.5833, MSE 0.4583, RMSE 0.6770, R² 0.9463.
